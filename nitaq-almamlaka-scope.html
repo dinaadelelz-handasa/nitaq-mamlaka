@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نطاق المملكة | PrimaLAB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal: #0b5563;
+  --ink: #000000;
+  --white: #ffffff;
+  --card-text: #e9f6f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #dfe5e8;
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  line-height: 1.9;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  padding: 14px;
+  text-align: center;
+  border-bottom: 3px solid var(--teal);
+}
+
+.toolbar button {
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  padding: 11px 28px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.pages {
+  padding: 25px 0;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 20px auto;
+  padding: 14mm 17mm 24mm;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  box-shadow: 0 5px 25px #0003;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--teal);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--teal);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  direction: ltr;
+  text-align: left;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.project-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.section-title {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 800;
+  margin: 8px 0 14px;
+  border-right: 6px solid var(--teal);
+  padding-right: 14px;
+  line-height: 1.45;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 12px 0 6px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+p {
+  color: var(--ink);
+  font-size: 15.5px;
+  margin-bottom: 10px;
+  line-height: 1.85;
+}
+
+ul {
+  padding-right: 24px;
+  margin-bottom: 12px;
+}
+
+li {
+  color: var(--ink);
+  font-size: 15.5px;
+  margin-bottom: 4px;
+  line-height: 1.75;
+}
+
+li::marker {
+  color: var(--teal);
+}
+
+ul.two-col {
+  column-count: 2;
+  column-gap: 28px;
+}
+
+ul.two-col li {
+  break-inside: avoid;
+}
+
+.lead {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* ===== الكاردات: التركواز الغامق + نص أبيض ===== */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.card {
+  background: var(--teal);
+  border-radius: 11px;
+  padding: 13px 16px;
+  break-inside: avoid;
+}
+
+.card h3 {
+  color: var(--white);
+  font-size: 18px;
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+
+.card p {
+  color: var(--card-text);
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* ===== الليبلز / البوكسات المميزة: نفس اللون + نص أبيض ===== */
+.highlight {
+  background: var(--teal);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 14px 0;
+}
+
+.highlight h3 {
+  color: var(--white);
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.highlight p {
+  color: var(--white);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.note {
+  background: var(--teal);
+  border-radius: 10px;
+  padding: 11px 16px;
+  margin: 12px 0;
+  color: var(--white);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+/* ===== الجداول: رأس الجدول ليبل تركواز، والخلايا نص أسود ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+th {
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+td, th {
+  border: 1px solid var(--teal);
+  padding: 6px 10px;
+  text-align: right;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+td {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 10mm;
+  right: 17mm;
+  left: 17mm;
+  padding-top: 8px;
+  border-top: 2px solid var(--teal);
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 11.5px;
+}
+
+/* ===== الغلاف ===== */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 245mm;
+}
+
+.cover .brand {
+  font-size: 32px;
+  margin-bottom: 50px;
+}
+
+.cover .brand small {
+  font-size: 12px;
+}
+
+.cover-label {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cover h1 {
+  color: var(--ink);
+  font-size: 46px;
+  line-height: 1.6;
+  margin: 8px 0 18px;
+}
+
+.cover h2 {
+  color: var(--ink);
+  font-size: 28px;
+  margin: 0 0 18px;
+}
+
+.cover-description {
+  color: var(--ink);
+  font-size: 17.5px;
+  max-width: 95%;
+  line-height: 2.2;
+}
+
+.cover-info {
+  background: var(--teal);
+  padding: 22px;
+  border-radius: 13px;
+  margin-top: 55px;
+}
+
+.cover-info p {
+  color: var(--white);
+  font-size: 16px;
+}
+
+.cover-info strong {
+  display: block;
+  color: var(--white);
+  direction: ltr;
+  text-align: left;
+  font-size: 20px;
+}
+
+.cover-note {
+  color: var(--ink);
+  margin-top: 40px;
+  font-size: 13px;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
+  .pages {
+    padding: 0;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+.im{
+width: 90%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">تحميل PDF / طباعة</button>
+</div>
+
+<div class="pages">
+<!-- PAGE 1: COVER -->
+<section class="page">
+  <div class="cover">
+    <div class="brand">
+      PrimaLAB
+      <small>FOR INFORMATION TECHNOLOGY</small>
+    </div>
+
+    <div class="cover-label">عرض تصوري وتحليل نطاق المشروع</div>
+
+    <h1>منصة<br>نطاق المملكة</h1>
+
+    <h2>منصة رقمية لإدارة خدمات الاستقدام وتأجير العمالة</h2>
+
+    <p class="cover-description">
+      تصور متكامل لمنصة إلكترونية تهدف إلى تنظيم رحلة العملاء،
+      وإدارة طلبات الاستقدام والتأجير، ومتابعة العمالة والعمليات
+      التشغيلية من خلال واجهات رقمية ولوحات تحكم متخصصة.
+    </p>
+
+    <div class="cover-info">
+      <p>إعداد وتقديم</p>
+      <strong>PrimaLAB for Information Technology</strong>
+      <p style="margin-top:15px">الجهة المستفيدة: شركة نطاق المملكة</p>
+    </div>
+
+    <p class="cover-note">
+      وثيقة تصورية أولية تخضع للتفصيل والاعتماد قبل بدء التنفيذ.
+    </p>
+  </div>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 01</span>
+  </div>
+</section>
+
+<!-- PAGE 2: EXECUTIVE SUMMARY -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">01 | الملخص التنفيذي</div>
+
+  <h2>فكرة المشروع</h2>
+  <p>
+    إنشاء منصة إلكترونية موحدة لشركة نطاق المملكة لإدارة خدمات الاستقدام وتأجير العمالة، وتوفير تجربة رقمية للعملاء من بداية استعراض الخدمة وحتى تقديم الطلب ومتابعته وإتمام الإجراءات.
+  </p>
+  <div class="highlight">
+    <h3>الهدف الرئيسي</h3>
+    <p>
+      تحويل الإجراءات التقليدية إلى منظومة رقمية منظمة تساعد على تحسين تجربة العميل، وتسهيل إدارة الطلبات، ومتابعة العمليات، وتوفير بيانات وتقارير تساعد الإدارة في اتخاذ القرارات.
+    </p>
+  </div>
+  <h2>مكونات المنصة الأساسية</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>واجهة العملاء</h3>
+      <p>استعراض الخدمات، إنشاء الحسابات، تقديم الطلبات، متابعة الحالة والفواتير.</p>
+    </div>
+    <div class="card">
+      <h3>لوحة الإدارة</h3>
+      <p>إدارة العملاء والطلبات والعمالة والعقود والمدفوعات والتقارير.</p>
+    </div>
+    <div class="card">
+      <h3>بوابة العاملين</h3>
+      <p>إدارة الملفات الشخصية والمهارات والتوفر والجداول والمهام.</p>
+    </div>
+    <div class="card">
+      <h3>الدفع والإشعارات</h3>
+      <p>تكامل مقترح مع بوابات الدفع وإرسال تحديثات الطلبات والإشعارات.</p>
+    </div>
+  </div>
+  <h2>طبيعة المشروع</h2>
+  <p>
+    المنصة ليست موقعًا تعريفيًا فقط، بل نظام لإدارة دورة العمل والطلبات والبيانات والعلاقات بين العملاء والإدارة والعاملين.
+  </p>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 02</span>
+  </div>
+</section>
+
+<!-- PAGE 3: BUSINESS MODEL -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">02 | نموذج العمل والخدمات</div>
+
+  <h2>الخدمات المقترحة</h2>
+  <ul>
+    <li><b class="lead">الاستقدام من الخارج:</b> استقبال طلب العميل وتحديد متطلباته ومتابعة مراحل الطلب.</li>
+    <li><b class="lead">العمالة المتاحة:</b> عرض العمالة المتاحة أو المرشحة وفق البيانات والتوفر الفعلي.</li>
+    <li><b class="lead">التأجير المؤقت:</b> خيارات يومية أو أسبوعية أو شهرية أو مدة مخصصة.</li>
+    <li><b class="lead">التعاقد طويل المدة:</b> مسار طلب منفصل بشروط ومستندات وإجراءات خاصة.</li>
+    <li><b class="lead">خدمة الأفراد والشركات:</b> حسابات ونماذج مختلفة حسب طبيعة العميل.</li>
+  </ul>
+  <h2>نموذج تقديم الخدمة</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>الأفراد</h3>
+      <p>إنشاء حساب شخصي وتقديم طلب استقدام أو تأجير ومتابعة الإجراءات.</p>
+    </div>
+    <div class="card">
+      <h3>الشركات والمنشآت</h3>
+      <p>حسابات مؤسسية لإدارة الطلبات المتعددة وبيانات المنشأة والفواتير.</p>
+    </div>
+    <div class="card">
+      <h3>الخدمات المؤقتة</h3>
+      <p>تحديد نوع العمالة وموقع الخدمة ومدة التعاقد المطلوبة.</p>
+    </div>
+    <div class="card">
+      <h3>الاستقدام</h3>
+      <p>تحديد المواصفات المطلوبة ومتابعة مراحل الطلب والمستندات.</p>
+    </div>
+  </div>
+  <h2>أنواع المستخدمين والصلاحيات</h2>
+  <table>
+    <tr><th>المستخدم</th><th>المهام الرئيسية</th></tr>
+    <tr><td>الزائر</td><td>تصفح الموقع والخدمات والمعلومات العامة.</td></tr>
+    <tr><td>العميل</td><td>إنشاء الطلبات ومتابعتها وإدارة بيانات الحساب.</td></tr>
+    <tr><td>العامل / العاملة</td><td>إدارة الملف والمهارات والتوفر والجدول.</td></tr>
+    <tr><td>الإدارة</td><td>إدارة النظام والطلبات والبيانات والصلاحيات.</td></tr>
+    <tr><td>المالية</td><td>الفواتير والمدفوعات والتقارير المالية.</td></tr>
+  </table>
+  <div class="note">
+    يتم تفعيل الخدمات الفعلية وفق نطاق الترخيص والأنشطة المصرح بها والاتفاقات التشغيلية المعتمدة.
+  </div>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 03</span>
+  </div>
+</section>
+
+<!-- PAGE 4: CUSTOMER JOURNEY -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">03 | رحلة العميل والموقع العام</div>
+
+  <h2>رحلة العميل داخل المنصة</h2>
+  <table>
+    <tr><th>المرحلة</th><th>الإجراء</th></tr>
+    <tr><td>01 - الاستعراض</td><td>التعرف على الخدمات والتخصصات والشروط.</td></tr>
+    <tr><td>02 - تحديد الخدمة</td><td>اختيار الاستقدام أو التأجير وتحديد المدة.</td></tr>
+    <tr><td>03 - تقديم الطلب</td><td>إدخال بيانات العميل ومتطلبات الخدمة.</td></tr>
+    <tr><td>04 - المستندات</td><td>رفع الملفات الضرورية ومراجعة البيانات.</td></tr>
+    <tr><td>05 - العرض والتأكيد</td><td>مراجعة السعر والشروط وتأكيد الطلب.</td></tr>
+    <tr><td>06 - الدفع</td><td>استخدام وسيلة الدفع المعتمدة.</td></tr>
+    <tr><td>07 - المتابعة</td><td>متابعة حالة الطلب واستلام الإشعارات.</td></tr>
+    <tr><td>08 - التقييم</td><td>تقييم الخدمة وإرسال الملاحظات.</td></tr>
+  </table>
+  <h2>صفحات الموقع المقترحة</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>الرئيسية</h3>
+      <p>تعريف بالشركة والخدمات وأبرز المميزات وروابط الوصول السريع.</p>
+    </div>
+    <div class="card">
+      <h3>من نحن</h3>
+      <p>نبذة عن الشركة ورؤيتها ورسالتها ومعلوماتها الأساسية.</p>
+    </div>
+    <div class="card">
+      <h3>الخدمات</h3>
+      <p>عرض خدمات الاستقدام والتأجير والتخصصات المتاحة.</p>
+    </div>
+    <div class="card">
+      <h3>آلية العمل</h3>
+      <p>شرح خطوات تقديم الطلب ومراحل المتابعة.</p>
+    </div>
+    <div class="card">
+      <h3>الأسئلة الشائعة</h3>
+      <p>الإجابة عن الاستفسارات المتكررة للعملاء.</p>
+    </div>
+    <div class="card">
+      <h3>اتصل بنا</h3>
+      <p>وسائل التواصل ونموذج إرسال الاستفسارات.</p>
+    </div>
+  </div>
+  <p>
+    كما تشمل المنصة صفحات تسجيل الدخول وإنشاء الحساب والشروط والأحكام وسياسة الخصوصية.
+  </p>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 04</span>
+  </div>
+</section>
+
+<!-- PAGE 5: FORMS AND DASHBOARDS -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">04 | النماذج ولوحات التحكم</div>
+
+  <h2>نموذج طلب الخدمة</h2>
+  <ul class="two-col">
+    <li>بيانات العميل ووسائل التواصل ونوع الحساب.</li>
+    <li>نوع الخدمة: استقدام أو تأجير.</li>
+    <li>المهنة أو التخصص المطلوب.</li>
+    <li>الدولة أو مصدر العمالة وفق المتاح.</li>
+    <li>المهارات والخبرة واللغة المطلوبة.</li>
+    <li>تاريخ بداية الخدمة والمدة المطلوبة.</li>
+    <li>موقع تقديم الخدمة والملاحظات الإضافية.</li>
+    <li>رفع المستندات الضرورية وفق متطلبات الخدمة.</li>
+  </ul>
+  <h2>لوحة الإدارة الرئيسية</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>إدارة الطلبات</h3>
+      <p>استعراض الطلبات وتصنيفها وتحديث حالاتها ومتابعة إجراءاتها.</p>
+    </div>
+    <div class="card">
+      <h3>إدارة العملاء</h3>
+      <p>بيانات الأفراد والمنشآت وسجل الطلبات والتواصل.</p>
+    </div>
+    <div class="card">
+      <h3>إدارة العمالة</h3>
+      <p>الملفات والمهارات والتوفر والتخصصات والمستندات.</p>
+    </div>
+    <div class="card">
+      <h3>العقود والحجوزات</h3>
+      <p>إدارة مدد التعاقد والحجوزات والتوفر والتجديدات.</p>
+    </div>
+    <div class="card">
+      <h3>المالية</h3>
+      <p>الفواتير والمدفوعات والاستردادات وسجلات العمليات.</p>
+    </div>
+    <div class="card">
+      <h3>التقارير</h3>
+      <p>تقارير الطلبات والأداء والإيرادات ومعدلات الإنجاز.</p>
+    </div>
+  </div>
+  <h2>بوابة العاملين</h2>
+  <p>
+    ملف شخصي، مستندات، مهارات وخبرات، التوفر، الجدول، المهام والعقود، طلبات الإجازة، الإشعارات، التقييمات والشكاوى.
+  </p>
+  <div class="highlight">
+    <h3>تصميم متجاوب</h3>
+    <p>
+      يتم تصميم بوابة العاملين ولوحات التحكم لتناسب الاستخدام عبر أجهزة الكمبيوتر والهواتف والأجهزة اللوحية.
+    </p>
+  </div>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 05</span>
+  </div>
+</section>
+
+<!-- PAGE 6: PAYMENT AND SECURITY -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">05 | الدفع والأمان واللغات</div>
+
+  <h2>نظام الدفع والفوترة</h2>
+  <ul>
+    <li>التكامل مع بوابة دفع إلكتروني تعمل في السعودية من خلال API.</li>
+    <li>إمكانية التحويل البنكي أو وسائل الدفع الأخرى التي تعتمدها الشركة.</li>
+    <li>دعم العربون أو الدفع الكامل أو الدفعات المرحلية وفق سياسة الشركة.</li>
+    <li>إصدار الفواتير وتسجيل المدفوعات وربطها بالطلبات.</li>
+    <li>إدارة الإلغاء والاسترداد وفق الشروط المعتمدة.</li>
+    <li>استقبال إشعارات الدفع من مزود الخدمة عبر Webhooks.</li>
+  </ul>
+  <div class="note">
+    أمثلة لمزودي الدفع المحتملين: Moyasar وHyperPay وPayTabs وGeidea. يتم اختيار المزود بعد مراجعة الرسوم والتعاقد والمتطلبات الفنية.
+  </div>
+  <h2>الأمان والخصوصية</h2>
+  <ul>
+    <li>استخدام اتصال آمن SSL/TLS.</li>
+    <li>تشفير البيانات الحساسة وحماية الملفات المرفوعة.</li>
+    <li>تخزين كلمات المرور باستخدام خوارزميات Hash آمنة.</li>
+    <li>تطبيق صلاحيات حسب الدور الوظيفي RBAC.</li>
+    <li>إضافة مصادقة متعددة العوامل لحسابات الإدارة عند الحاجة.</li>
+    <li>سجل تدقيق للعمليات المهمة ونسخ احتياطية دورية.</li>
+    <li>سياسات واضحة للموافقة والاحتفاظ بالبيانات والوصول إليها.</li>
+  </ul>
+  <h2>دعم اللغات Localization</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>العربية</h3>
+      <p>اللغة الافتراضية، مع دعم اتجاه RTL والتصميم العربي.</p>
+    </div>
+    <div class="card">
+      <h3>الإنجليزية</h3>
+      <p>إمكانية التحويل إلى الإنجليزية واتجاه LTR.</p>
+    </div>
+  </div>
+  <p>
+    يشمل دعم اللغات عناصر الواجهة والنماذج والتنبيهات والرسائل الثابتة، مع قابلية إضافة لغات أخرى مستقبلًا.
+  </p>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 06</span>
+  </div>
+</section>
+
+<!-- PAGE 7: DELIVERY -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+
+  <div class="section-title">06 | مراحل التنفيذ والتسليم</div>
+
+  <h2>مراحل تنفيذ المشروع</h2>
+  <table>
+    <tr><th>المرحلة</th><th>الأعمال الرئيسية</th></tr>
+    <tr><td>التحليل والتصميم</td><td>تحليل المتطلبات، إعداد SRS، تصميم تجربة المستخدم والواجهات UI/UX.</td></tr>
+    <tr><td>تطوير الموقع</td><td>الصفحات العامة، الخدمات، الحسابات، التسجيل والدخول.</td></tr>
+    <tr><td>إدارة الطلبات</td><td>النماذج، بيانات العملاء، الطلبات، الحالات، والملفات.</td></tr>
+    <tr><td>لوحات التحكم</td><td>لوحة الإدارة وبوابة العاملين وإدارة الصلاحيات.</td></tr>
+    <tr><td>التكاملات</td><td>الدفع الإلكتروني والإشعارات والخدمات الخارجية المعتمدة.</td></tr>
+    <tr><td>الاختبارات</td><td>اختبار الوظائف والأمان والتوافق مع الأجهزة والمتصفحات.</td></tr>
+    <tr><td>الإطلاق والتسليم</td><td>النشر والتدريب والتوثيق وتسليم المخرجات المتفق عليها.</td></tr>
+  </table>
+  <h2>مخرجات المشروع</h2>
+  <ul>
+    <li>وثيقة تحليل المتطلبات ونطاق العمل.</li>
+    <li>تصميمات الواجهات المعتمدة.</li>
+    <li>الموقع الإلكتروني وصفحات الخدمات.</li>
+    <li>لوحة الإدارة وبوابة العاملين حسب النطاق المعتمد.</li>
+    <li>وظائف الطلبات والعقود والفواتير المتفق عليها.</li>
+    <li>التكاملات المعتمدة مع مزودي الخدمات.</li>
+    <li>نتائج الاختبارات ودليل الاستخدام.</li>
+    <li>جلسة تدريب وتسليم للجهة المستفيدة.</li>
+  </ul>
+  <div class="highlight">
+    <h3>خطة التنفيذ</h3>
+    <p>
+      يتم تحديد الجدول الزمني النهائي بعد اعتماد المتطلبات التفصيلية وحجم البيانات والإجراءات التشغيلية والتكاملات المطلوبة.
+    </p>
+  </div>
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 07</span>
+  </div>
+</section>
+
+<!-- PAGE 8: SCOPE AND ASSUMPTIONS -->
+<section class="page">
+  <div class="header">
+    <div class="brand">PrimaLAB<small>FOR INFORMATION TECHNOLOGY</small></div>
+    <div class="project-name">نطاق المملكة</div>
+  </div>
+  <div>
+    <h2>بعض مقترحات من الشكل</h2>
+  </div>
+  <img src="1.jfif" alt="" class="im">
+  <img src="2.jfif" alt="" class="im">
+  <img src="3.jfif" alt="" class="im">
+  <img src="4.jfif" alt="" class="im">
+
+  
+
+  <div class="footer">
+    <span>PrimaLAB for Information Technology</span>
+    <span>نطاق المملكة | 08</span>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>
