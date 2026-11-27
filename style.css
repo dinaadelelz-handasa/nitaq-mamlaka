@@ -1,0 +1,1242 @@
+/* ===== ثيم Bootstrap بألوان نطاق المملكة + خط أكبر وأسود وأوضح ===== */
+:root {
+    --g9: #013d0d;
+    --g7: #026c16;
+    --g5: #2f9a45;
+    --g1: #e7f3ea;
+    --b4: #b7c0cb;
+    --b1: #eef1f5;
+    --t9: #0b3f4d;
+    --e: cubic-bezier(.2, .8, .2, 1);
+    --bs-body-font-family: 'Cairo', sans-serif;
+    --bs-body-color: #000;
+    --bs-body-font-weight: 700;
+    --bs-body-line-height: 1.9;
+    --bs-success: #026c16;
+    --bs-success-rgb: 2, 108, 22;
+    --bs-success-bg-subtle: #e7f3ea;
+    --bs-link-color: #026c16;
+    --bs-link-hover-color: #013d0d;
+    --bs-focus-ring-color: rgba(2, 108, 22, .25)
+}
+
+html {
+    font-size: clamp(15px, .35vw + 14.5px, 17px);
+    font-size: 90%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+    overflow-x: hidden;
+    overflow-x: clip
+}
+
+section,
+header,
+footer {
+    overflow-x: clip
+}
+
+footer {
+    zoom: 90%
+}
+
+section {
+    padding-block: 5rem
+}
+
+@media(max-width:767px) {
+    section {
+        padding-block: 3.5rem
+    }
+}
+
+.alt {
+    background: var(--b1)
+}
+
+.alt2 {
+    background: linear-gradient(180deg, #fff, var(--g1))
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 800
+}
+
+p,
+li {
+    font-size: 1rem
+}
+
+p,
+li,
+span,
+label,
+small,
+.form-control,
+.form-select {
+    font-weight: 700
+}
+
+label {
+    font-size: 1rem;
+    color: #000
+}
+
+.form-control,
+.form-select {
+    font-size: 1rem;
+    color: #000;
+    border: 2px solid var(--b4)
+}
+
+.form-control::placeholder {
+    color: #444
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--g7)
+}
+
+.link-black {
+    color: #000;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 800
+}
+
+.link-black:hover {
+    color: var(--g7)
+}
+
+/* أزرار Bootstrap بالأخضر */
+.btn {
+    font-size: 1rem;
+    font-weight: 800;
+    padding: .65rem 1.7rem;
+    transition: .25s
+}
+
+.btn:hover {
+    transform: translateY(-2px)
+}
+
+.btn-success {
+    --bs-btn-bg: #026c16;
+    --bs-btn-border-color: #026c16;
+    --bs-btn-hover-bg: #013d0d;
+    --bs-btn-hover-border-color: #013d0d;
+    --bs-btn-active-bg: #013d0d;
+    --bs-btn-active-border-color: #013d0d;
+    --bs-btn-focus-shadow-rgb: 2, 108, 22
+}
+
+.btn-outline-success {
+    --bs-btn-color: #026c16;
+    --bs-btn-border-color: #026c16;
+    --bs-btn-hover-bg: #026c16;
+    --bs-btn-hover-border-color: #026c16;
+    --bs-btn-active-bg: #026c16;
+    --bs-btn-active-border-color: #026c16;
+    --bs-btn-focus-shadow-rgb: 2, 108, 22
+}
+
+.btn-light {
+    --bs-btn-color: #026c16;
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-color: #013d0d;
+    --bs-btn-hover-bg: #e7f3ea;
+    --bs-btn-hover-border-color: #e7f3ea;
+    --bs-btn-active-color: #013d0d;
+    --bs-btn-active-bg: #e7f3ea
+}
+
+/* اللوجو: لو عندك قاعدة .logo القديمة (اللي فيها base64) سيبيها بدل السطر ده */
+.logo {
+    display: inline-block;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff url("imgs/logo.png") center/cover no-repeat
+}
+
+/* شريط التقدم */
+.pg {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    z-index: 1100;
+    background: linear-gradient(90deg, var(--g5), var(--b4));
+    transform: scaleX(0);
+    transform-origin: right
+}
+
+/* الهيدر العلوي: سوشيال + Navbar */
+.top {
+    animation: drop 1s var(--e) both
+}
+
+@keyframes drop {
+    from {
+        transform: translateY(-130%);
+        opacity: 0
+    }
+}
+
+.social-bar {
+    background: #012a0a;
+    color: #e8f3ea;
+    font-size: .95rem;
+    max-height: 56px;
+    overflow: hidden;
+    transition: max-height .4s var(--e), opacity .3s
+}
+
+.social-bar span,
+.social-bar a {
+    color: #e8f3ea;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s
+}
+
+.sb-contact a:hover {
+    color: #fff
+}
+
+.sb-contact i {
+    color: #7fd39a
+}
+
+.sb-soc a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    font-size: .95rem
+}
+
+.sb-soc a:hover {
+    background: var(--g5);
+    color: #fff;
+    transform: translateY(-3px) rotate(8deg)
+}
+
+.scrolled .social-bar {
+    max-height: 0;
+    opacity: 0
+}
+
+.nav-x {
+    transition: padding .4s var(--e)
+}
+
+.scrolled .nav-x {
+    padding-block: .35rem !important
+}
+
+.nav-in {
+    --bs-navbar-color: #013d0d;
+    --bs-navbar-hover-color: #026c16;
+    --bs-navbar-active-color: #026c16;
+    --bs-navbar-brand-color: #013d0d;
+    --bs-navbar-brand-hover-color: #026c16;
+    position: relative;
+    overflow: hidden;
+    border-radius: 60px;
+    background: #fff;
+    border: 1px solid rgba(2, 108, 22, .15);
+    box-shadow: 0 12px 34px rgba(1, 30, 20, .3);
+    transition: background .4s
+}
+
+.nav-in::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--g5), var(--b4), transparent);
+    background-size: 200% 100%;
+    animation: shine 3.5s linear infinite
+}
+
+@keyframes shine {
+    to {
+        background-position: -200% 0
+    }
+}
+
+.nav-in .logo {
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 0 0 2px rgba(2, 108, 22, .2);
+    transition: transform .8s var(--e)
+}
+
+.navbar-brand:hover .logo {
+    transform: rotate(360deg)
+}
+
+.nav-in .nav-link {
+    position: relative;
+    font-weight: 800;
+    font-size: 1.02rem;
+    padding: .55rem 1rem
+}
+
+.nav-in .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 2px;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform .35s var(--e)
+}
+
+.nav-in .nav-link:hover::after,
+.nav-in .nav-link.active::after {
+    transform: scaleX(1)
+}
+
+.scrolled .nav-in {
+    --bs-navbar-color: #fff;
+    --bs-navbar-hover-color: #9fe3b4;
+    --bs-navbar-active-color: #9fe3b4;
+    --bs-navbar-brand-color: #fff;
+    --bs-navbar-brand-hover-color: #9fe3b4;
+    background: linear-gradient(100deg, var(--g7), var(--g9));
+    border-color: rgba(255, 255, 255, .25)
+}
+
+.scrolled .nav-in .btn-success {
+    --bs-btn-bg: #fff;
+    --bs-btn-color: #026c16;
+    --bs-btn-border-color: #fff;
+    --bs-btn-hover-bg: #e7f3ea;
+    --bs-btn-hover-color: #013d0d;
+    --bs-btn-hover-border-color: #e7f3ea
+}
+
+@media(max-width:1199px) {
+    .nav-in {
+        border-radius: 30px
+    }
+
+    .navbar-collapse {
+        padding: .4rem 0 .8rem
+    }
+
+    .nav-in .nav-link {
+        padding: .8rem 1rem;
+        font-size: 1.08rem
+    }
+}
+
+/* الهيدر */
+.hero {
+    --wv: clamp(52px, 8vw, 96px);
+    height: clamp(620px, 92vh, 780px);
+    height: clamp(620px, 92svh, 780px);
+    background: var(--g9)
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: xf 28s linear infinite backwards;
+    animation-delay: calc(var(--n)*7s - 2.24s)
+}
+
+@keyframes xf {
+    0% {
+        opacity: 0;
+        transform: scale(1.02)
+    }
+
+    8% {
+        opacity: 1
+    }
+
+    25% {
+        opacity: 1
+    }
+
+    33% {
+        opacity: 0;
+        transform: scale(1.16) translateX(-2%)
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.16) translateX(-2%)
+    }
+}
+
+@keyframes xf-soft {
+    0% {
+        opacity: 0
+    }
+
+    8%,
+    25% {
+        opacity: 1
+    }
+
+    33%,
+    100% {
+        opacity: 0
+    }
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to left, rgba(1, 38, 10, .94), rgba(2, 92, 22, .65) 55%, rgba(1, 61, 13, .45))
+}
+
+.globe {
+    position: absolute;
+    z-index: 2;
+    left: -8%;
+    top: 50%;
+    width: min(540px, 70vw);
+    height: min(540px, 70vw);
+    margin-top: calc(min(540px, 70vw)/-2 - 20px);
+    fill: none;
+    stroke: #7fd39a;
+    stroke-width: .7;
+    opacity: .3;
+    animation: spin 70s linear infinite
+}
+
+/* الأنيميشن داخل الهيدر */
+.stage-wrap {
+    z-index: 3;
+    right: 0;
+    top: 170px;
+    bottom: calc(var(--wv) + 8px);
+    width: 75%;
+    padding-inline: 3%
+}
+
+.stage {
+    color: #fff;
+    font-weight: 800
+}
+
+.sc {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3%;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    animation: 14s ease-in-out infinite both
+}
+
+.sc1 {
+    animation-name: sc1
+}
+
+.sc2 {
+    animation-name: sc2
+}
+
+.sc3 {
+    animation-name: sc3
+}
+/* 
+.sc4 {
+    animation-name: sc4
+} */
+
+@keyframes sc1 {
+    0% {
+        opacity: 0;
+        transform: translateY(18px)
+    }
+
+    4%,
+    22% {
+        opacity: 1;
+        transform: none
+    }
+
+    27%,
+    100% {
+        opacity: 0;
+        transform: translateY(-14px)
+    }
+}
+
+@keyframes sc2 {
+
+    0%,
+    22% {
+        opacity: 0;
+        transform: translateY(18px)
+    }
+
+    27%,
+    55% {
+        opacity: 1;
+        transform: none
+    }
+
+    60%,
+    100% {
+        opacity: 0;
+        transform: translateY(-14px)
+    }
+}
+
+@keyframes sc3 {
+
+    0%,
+    55% {
+        opacity: 0;
+        transform: translateY(18px)
+    }
+
+    60%,
+    80% {
+        opacity: 1;
+        transform: none
+    }
+
+    85%,
+    100% {
+        opacity: 0;
+        transform: translateY(-14px)
+    }
+}
+
+/* @keyframes sc4 {
+
+    0%,
+    80% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(18px)
+    }
+
+    85%,
+    96% {
+        opacity: 1;
+        visibility: visible;
+        transform: none
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-14px)
+    }
+} */
+
+.stage h1,
+.stage .st-h1 {
+    font-size: clamp(31px, 4.9vw, 45px);
+    font-weight: 900;
+    margin: 0;
+    line-height: 1.3;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, .4)
+}
+
+.stage h2 {
+    font-size: clamp(18px, 2.9vw, 41px);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.5
+}
+
+.stage p {
+    margin: 0;
+    font-size: clamp(14px, 1.9vw, 25px);
+    font-weight: 800;
+    color: #fff
+}
+
+.stage .st-en {
+    letter-spacing: .12em;
+    color: #ffd166;
+    font-size: clamp(16px, 2.5vw, 36px)
+}
+
+.st-row {
+    gap: 2.5%;
+    width: 94%
+}
+
+.st-card {
+    flex: 1;
+    max-width: 23%;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+    background: linear-gradient(135deg, var(--g5), var(--t9));
+    animation: cd 14s ease-in-out infinite both;
+    animation-delay: calc(var(--k)*.7s)
+}
+
+@keyframes cd {
+
+    0%,
+    27% {
+        opacity: 0;
+        transform: translateY(14px) scale(.94)
+    }
+
+    30%,
+    55% {
+        opacity: 1;
+        transform: none
+    }
+
+    60%,
+    100% {
+        opacity: 0
+    }
+}
+
+.st-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: zm 14s ease-in-out infinite both
+}
+
+@keyframes zm {
+
+    0%,
+    27% {
+        transform: scale(1)
+    }
+
+    60%,
+    100% {
+        transform: scale(1.12)
+    }
+}
+
+.st-step {
+    flex: 1;
+    max-width: 23%;
+    background: #fff;
+    color: var(--g9);
+    border-radius: 14px;
+    padding: 3% 2%;
+    font-size: clamp(14px, 1.7vw, 22px);
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    animation: sd 14s ease-in-out infinite both;
+    animation-delay: calc(var(--k)*.5s)
+}
+
+@keyframes sd {
+
+    0%,
+    60% {
+        opacity: 0;
+        transform: translateY(16px)
+    }
+
+    64%,
+    80% {
+        opacity: 1;
+        transform: none
+    }
+
+    85%,
+    100% {
+        opacity: 0
+    }
+}
+
+.st-step i {
+    display: block;
+    font-style: normal;
+    font-size: clamp(23px, 3.2vw, 45px)
+}
+
+.st-cta {
+    pointer-events: auto;
+    background: #ffb703;
+    color: #000;
+    border-radius: 30px;
+    padding: .5rem 2.2rem;
+    font-weight: 900;
+    font-size: clamp(15px, 2.1vw, 18px);
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(255, 183, 3, .35);
+    transition: .25s
+}
+
+.st-cta:hover {
+    transform: translateY(-3px);
+    color: #000
+}
+
+@media(max-width:991px) {
+    .stage-wrap {
+        width: 100%
+    }
+}
+
+@media(max-width:575px) {
+    .stage-wrap {
+        top: 165px
+    }
+
+    .st-row {
+        flex-wrap: wrap;
+        gap: 10px 4%;
+        width: 90%
+    }
+
+    .st-card,
+    .st-step {
+        flex: 0 0 44%;
+        max-width: 44%
+    }
+
+    .st-step {
+        padding: 4% 3%
+    }
+}
+
+/* الموجة */
+.waves {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--wv);
+    direction: ltr;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.wv {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    animation: wave 30s linear infinite
+}
+
+.wv.a {
+    fill: #b7c0cb;
+    animation-direction: reverse
+}
+
+.wv.b {
+    fill: #2f9a45;
+    height: 78%;
+    animation-duration: 21s;
+    animation-delay: -7s
+}
+
+.wv.c {
+    fill: #fff;
+    height: 56%;
+    animation-duration: 14s;
+    animation-delay: -3s
+}
+
+@keyframes wave {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+/* ظهور الأقسام (الترتيب مهم: قاعدة الموبايل قبل .rv.in) */
+.rv {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .9s var(--e), transform .9s var(--e)
+}
+
+.rv[data-rv=right] {
+    transform: translateX(80px)
+}
+
+.rv[data-rv=left] {
+    transform: translateX(-80px)
+}
+
+.rv[data-rv=zoom] {
+    transform: scale(.88)
+}
+
+@media(max-width:991px) {
+
+    .rv[data-rv=right],
+    .rv[data-rv=left] {
+        transform: translateY(36px)
+    }
+}
+
+.rv.in {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--d, 0)*1ms)
+}
+
+.sec-title {
+    font-weight: 900;
+    color: var(--g7);
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem)
+}
+
+.sec-title::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 4px;
+    border-radius: 4px;
+    margin: .3rem auto 0;
+    background: linear-gradient(90deg, var(--g7), var(--b4));
+    transition: width 1s .5s var(--e)
+}
+
+.sec-title.in::after {
+    width: 80px
+}
+
+/* القسمين: استقدام / تأجير */
+.halves {
+    min-height: 440px;
+    zoom: 80%
+}
+
+.hf {
+    flex: 1;
+    color: #fff
+}
+
+.hf.rv {
+    transition: opacity .9s var(--e), transform .9s var(--e), flex .6s var(--e)
+}
+
+.hf:hover {
+    flex: 1.35
+}
+
+.hf-a {
+    background: linear-gradient(150deg, var(--g7), var(--g9))
+}
+
+.hf-b {
+    background: linear-gradient(150deg, var(--t9), #16606f)
+}
+
+.hf::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .14);
+    inset-inline-end: -90px;
+    bottom: -110px;
+    transition: transform .8s var(--e)
+}
+
+.hf:hover::before {
+    transform: scale(1.35) rotate(40deg)
+}
+
+.hf .big {
+    color: var(--b4);
+    line-height: 1
+}
+
+.hf p,
+.hf li {
+    color: #fff;
+    font-size: 1.05rem
+}
+
+.hf p {
+    max-width: 460px
+}
+
+.hf li i {
+    color: #7fd39a
+}
+
+@media(max-width:767px) {
+    .hf:hover {
+        flex: 1
+    }
+}
+
+/* كاردات لماذا نطاق */
+.why {
+    overflow: hidden;
+    transition: transform .4s var(--e), box-shadow .4s
+}
+
+.why::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--g5), var(--g7), var(--b4));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .5s var(--e)
+}
+
+.why::after {
+    content: attr(data-n);
+    position: absolute;
+    bottom: -.5rem;
+    inset-inline-start: 1rem;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--g7);
+    opacity: .06;
+    transition: .4s
+}
+
+.why:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 50px rgba(2, 108, 22, .18) !important
+}
+
+.why:hover::before {
+    transform: scaleX(1)
+}
+
+.why:hover::after {
+    opacity: .12;
+    transform: scale(1.1)
+}
+
+.why-ico {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--g5), var(--g9));
+    box-shadow: 0 0 0 8px rgba(2, 108, 22, .1), 0 12px 24px rgba(2, 108, 22, .3);
+    transition: transform .5s var(--e), box-shadow .4s
+}
+
+.why:hover .why-ico {
+    transform: rotate(-8deg) scale(1.08);
+    box-shadow: 0 0 0 14px rgba(2, 108, 22, .12), 0 16px 30px rgba(2, 108, 22, .35)
+}
+
+.why-line {
+    width: 44px;
+    height: 4px;
+    transition: width .4s var(--e)
+}
+
+.why:hover .why-line {
+    width: 80px
+}
+
+/* دول الاستقدام: نصف دايرة */
+.arch {
+    --R: clamp(130px, 36vw, 340px);
+    --F: clamp(56px, 9vw, 86px);
+    height: calc(var(--R) + var(--F) + 48px);
+    margin-top: 2.5rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)
+}
+
+.ring {
+    left: 50%;
+    top: calc(var(--R) + var(--F)/2 + 14px);
+    width: 0;
+    height: 0;
+    animation: spin 48s linear infinite
+}
+
+.ring::before {
+    content: "";
+    position: absolute;
+    width: calc(var(--R)*2);
+    height: calc(var(--R)*2);
+    left: calc(var(--R)*-1);
+    top: calc(var(--R)*-1);
+    border: 2px dashed var(--b4);
+    border-radius: 50%
+}
+
+.fl {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--F);
+    height: var(--F);
+    margin: calc(var(--F)/-2) 0 0 calc(var(--F)/-2);
+    transform: rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1))
+}
+
+.fl>span {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: spin 48s linear infinite reverse
+}
+
+.fl img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 22px rgba(1, 61, 13, .3);
+    background: #fff
+}
+
+.fl em {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: .35rem;
+    font-style: normal;
+    font-weight: 800;
+    font-size: .95rem;
+    white-space: nowrap;
+    color: #000
+}
+
+.arch:hover .ring,
+.arch:hover .fl>span {
+    animation-play-state: paused
+}
+
+.arch-c {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+.arch-c .logo {
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 0 0 6px #fff
+}
+
+/* الخطوات */
+.step {
+    position: relative
+}
+
+.step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    right: 25px;
+    top: 54px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--b4)
+}
+
+.step .n {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    background: var(--g7);
+    z-index: 1
+}
+
+.step p {
+    font-size: 1.05rem
+}
+
+/* فوتر */
+.foot {
+    background: var(--t9);
+    color: #eef5ef
+}
+
+.foot p {
+    color: #eef5ef
+}
+
+.foot a {
+    display: inline-block;
+    padding: .2rem 0;
+    color: #fff;
+    font-size: 1.02rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s
+}
+
+.foot a:hover {
+    color: #9fe3b4;
+    transform: translateX(-4px)
+}
+
+.foot li {
+    margin-bottom: .35rem
+}
+
+/* لايف شات + واتساب */
+.fabs {
+    left: 22px;
+    bottom: 22px;
+    z-index: 1040
+}
+
+.fab {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.62rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .3)
+}
+
+.fab:hover {
+    color: #fff;
+    transform: scale(1.1)
+}
+
+.wa {
+    background: #25d366;
+    border-color: #25d366
+}
+
+.chat-fab {
+    background: linear-gradient(135deg, var(--g5), var(--g7));
+    border: 0
+}
+
+.chat-fab::before,
+.chat-fab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--g5);
+    animation: ping 2s ease-out infinite
+}
+
+.chat-fab::after {
+    animation-delay: 1s
+}
+
+@keyframes ping {
+    from {
+        transform: scale(1);
+        opacity: .9
+    }
+
+    to {
+        transform: scale(1.9);
+        opacity: 0
+    }
+}
+
+.chat-fab i {
+    animation: blink 1.4s ease-in-out infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: .35;
+        transform: scale(.88)
+    }
+}
+
+.badge-dot {
+    top: 1px;
+    right: 1px;
+    width: 14px;
+    height: 14px;
+    background: #ff3b30;
+    border: 2px solid #fff;
+    animation: blink 1s ease-in-out infinite
+}
+
+.chat-fab.seen .badge-dot {
+    display: none
+}
+
+.chat {
+    left: 0;
+    bottom: calc(100% + 14px);
+    width: min(330px, 86vw);
+    color: #000
+}
+
+.chat-h {
+    background: linear-gradient(100deg, var(--g7), var(--g9))
+}
+
+.chat-h small {
+    color: #fff;
+    font-weight: 600
+}
+
+.chat-b,
+.card-body {
+    color: #000
+}
+
+:focus-visible {
+    outline: 3px solid var(--g5);
+    outline-offset: 2px
+}
+
+/* تقليل الحركة: بس بنوقف zoom الخلفية، وباقي الأنيميشن شغال */
+@media(prefers-reduced-motion:reduce) {
+    .slide {
+        animation-name: xf-soft
+    }
+}
+
+/* END style.css */
